@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | About</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* about.html 전용 레이아웃 및 애니메이션 스타일 */
+        .about-container {
+            min-height: 100vh;
+            padding: 140px 8% 80px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            border-left: 5px solid var(--point-color);
+            padding-left: 15px;
+        }
+
+        .page-title span {
+            color: var(--point-color);
+            font-weight: 300;
+            font-size: 20px;
+            display: block;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        /* 2단 분할 레이아웃 (좌: 스킬, 우: 로드맵) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* 1. 스킬 섹션 스타일 */
+        .skill-section {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .skill-section h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .skill-section .section-desc {
+            color: var(--text-sub);
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .skill-group {
+            margin-bottom: 30px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* 스킬 게이지 바 뼈대 */
+        .skill-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* 2. 인터랙티브 차오르는 효과를 위한 초기 상태 (width: 0) */
+        .skill-bar-fill {
+            height: 100%;
+            width: 0%; 
+            background: linear-gradient(90deg, var(--point-color), #a3e635);
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1); /* 부드럽게 감속하며 차오름 */
+            box-shadow: 0 0 10px var(--point-glow);
+        }
+
+        /* 역량 확인 버튼 */
+        .skill-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px;
+            background: var(--point-color);
+            color: #0b0f19;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .skill-btn:hover {
+            box-shadow: 0 0 20px var(--point-color);
+            transform: translateY(-2px);
+        }
+
+        /* 3. 경력 로드맵 타임라인 스타일 */
+        .timeline {
+            position: relative;
+            padding-left: 35px;
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 타임라인 점(포인트) */
+        .timeline-dot {
+            position: absolute;
+            left: -42px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #0b0f19; /* 배경색과 동기화 */
+            border: 3px solid var(--point-color);
+            border-radius: 50%;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: var(--point-color);
+            box-shadow: 0 0 12px var(--point-color);
+            transform: scale(1.2);
+        }
+
+        .timeline-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--point-color);
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .timeline-content {
+            color: var(--text-sub);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* 반응형 화면 대응 */
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">MIRAEM<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="works.html">Works</a></li>
+        </ul>
+    </nav>
+
+    <main class="about-container">
+        <h2 class="page-title"><span>ABOUT ME</span>나를 소개합니다</h2>
+
+        <div class="about-grid">
+            
+            <section class="skill-section">
+                <h3>Core Skills</h3>
+                <p class="section-desc">데이터와 AI 툴을 목적에 맞게 커스텀하여 실무 속도를 극대화합니다.</p>
+                
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span>AI 활용 능력 (Gemini / ChatGPT / Copilot)</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span>Office 자동화 (엑셀 / PPT)</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span>데이터 분석 (Python / Tableau)</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="80%"></div>
+                    </div>
+                </div>
+
+                <button class="skill-btn" id="activateSkills">내 역량 확인하기</button>
+            </section>
+
+            <section class="roadmap-section">
+                <div class="timeline">
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2025.03 ~ 2026.02</div>
+                        <div class="timeline-title">OO 기업 AI 도입 인턴</div>
+                        <div class="timeline-content">
+                            사내 워크플로우 효율화를 위한 AI 자동화 가이드를 구축하고, 반복적인 마케팅 리서치 과정을 혁신하여 전체적인 업무 생산성 향상에 기여했습니다.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2024.08</div>
+                        <div class="timeline-title">제1회

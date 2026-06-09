@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | 홈</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* index.html 전용 레이아웃 및 인터랙티브 스타일 */
+        .hero-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 8% 60px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 3. 인터랙티브 배경 오브젝트 */
+        .bg-glow-1 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(132, 204, 22, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -10%;
+            right: -10%;
+            z-index: 1;
+            pointer-events: none;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(30, 41, 59, 0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: 10%;
+            left: 5%;
+            z-index: 1;
+            pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* 왼쪽 텍스트 영역 */
+        .hero-text {
+            flex: 1;
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            word-break: keep-all;
+        }
+
+        /* 2. 타이핑 애니메이션 커서 효과 */
+        .typing-text {
+            color: var(--point-color);
+            border-right: 3px solid var(--point-color);
+            animation: cursor-blink 0.75s step-end infinite;
+            white-space: pre-wrap;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--text-sub);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 38px;
+            background: transparent;
+            color: var(--point-color);
+            border: 2px solid var(--point-color);
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--point-glow);
+        }
+
+        .cta-btn:hover {
+            background: var(--point-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 30px var(--point-color);
+            transform: translateY(-4px);
+        }
+
+        /* 5. 오른쪽 사진 배치 및 마우스 반응 래퍼 */
+        .hero-image-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            z-index: 2;
+            perspective: 1000px; /* 입체감 효과 고도화 */
+        }
+
+        .profile-card {
+            position: relative;
+            width: 480px;
+            height: 480px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .profile-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.05);
+            transition: transform 0.5s ease;
+        }
+
+        .profile-card:hover img {
+            transform: scale(1);
+        }
+
+        /* 커서 깜빡임 애니메이션 */
+        @keyframes cursor-blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--point-color); }
+        }
+
+        /* 반응형 모바일 대응 */
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 140px;
+                gap: 50px;
+            }
+            .hero-image-wrapper { justify-content: center; }
+            .profile-card { width: 340px; height: 340px; }
+            .hero-text h1 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">MIRAEM<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="works.html">Works</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-container">
+        <div class="bg-glow-1" id="glow1"></div>
+        <div class="bg-glow-2" id="glow2"></div>
+
+        <div class="hero-text">
+            <h1><span class="typing-text"></span></h1>
+            <p class="hero-sub">AI 기술과 트렌디한 마케팅 전략을 융합하여 비즈니스의 AX 전환을 이끕니다.</p>
+            <a href="about.html" class="cta-btn">포트폴리오 보기</a>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <div class="profile-card" id="profileCard">
+                <img src="kim-mirae.png" alt="김미래 프로필 사진">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 2. 타이핑 애니메이션 효과 구현
+        const typingText = document.querySelector(".typing-text");
+        const message = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        let charIndex = 0;
+
+        function typeEffect() {
+            if (charIndex < message.length) {
+                typingText.textContent += message.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeEffect, 90); // 글자 입력 속도 (밀리초 단위)
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => setTimeout(typeEffect, 400));
+
+        // 3 & 5. 마우스 움직임에 반응하는 배경 원형 오브젝트 & 이미지 패러랙스 효과
+        const glow1 = document.getElementById('glow1');
+        const glow2 = document.getElementById('glow2');
+        const profileCard = document.getElementById('profileCard');
+
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            // 화면 중심 기준 좌표 계산
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const moveX = (mouseX - windowWidth / 2) / windowWidth;
+            const moveY = (mouseY - windowHeight / 2) / windowHeight;
+
+            // 배경 원형 오브젝트 무브먼트
+            glow1.style.transform = `translate(${moveX * 50}px, ${moveY * 50}px)`;
+            glow2.style.transform = `translate(${moveX * -30}px, ${moveY * -30}px)`;
+
+            // 사진 카드 3D 틸트 이펙트
+            if (windowWidth > 1024) {
+                const rotateX = moveY * 15; // 상하 회전각
+                const rotateY = -moveX * 15; // 좌우 회전각
+                profileCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(${-moveY * 10}px)`;
+            }
+        });
+
+        // 마우스가 화면을 벗어나면 사진 카드 원래 위치로 리셋
+        document.addEventListener('mouseleave', () => {
+            profileCard.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+    </script>
+</body>
+</html>

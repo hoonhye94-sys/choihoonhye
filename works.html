@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | Works</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* works.html 전용 레이아웃 및 인터랙티브 스타일 */
+        .works-container {
+            min-height: 100vh;
+            padding: 140px 8% 80px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            border-left: 5px solid var(--point-color);
+            padding-left: 15px;
+        }
+
+        .page-title span {
+            color: var(--point-color);
+            font-weight: 300;
+            font-size: 20px;
+            display: block;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        /* 1. 프로젝트 카드 가로 배치를 위한 Grid 구조 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* 프로젝트 카드 기본 스타일 */
+        .project-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 440px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* 부드러운 애니메이션 곡선 */
+        }
+
+        /* 카드 상단 카테고리 태그 */
+        .card-tag {
+            align-self: flex-start;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--point-color);
+            background: rgba(132, 204, 22, 0.1);
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 7
